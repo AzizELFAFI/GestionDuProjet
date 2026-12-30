@@ -29,10 +29,6 @@ npm run build -- --configuration production
 
 Les tests Java utilisent H2. Pour exécuter le backend avec MySQL, fournir les variables SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME et SPRING_DATASOURCE_PASSWORD. Kubernetes fournit ces paramètres au démarrage.
 
-## Déploiement de référence
+## Intégration continue
 
-Le [guide du laboratoire](config/README.md) et le [Jenkinsfile](config/ci/Jenkinsfile) documentent le build nº 2. Le pipeline de référence récupère en lecture seule le commit pédagogique puis applique les adaptations de config/ci. Il ne suit pas automatiquement les futurs commits de ce dépôt. Le script initialiser.sh sert à reconstruire le laboratoire dans un dossier neuf, pas à initialiser ce clone qui contient déjà source/.
-
-Le service Jenkins gère Maven et SonarQube. Le script de livraison dans Vagrant récupère le JAR après validation du build, construit les images et déploie sur Minikube. Les chemins, les ports, le profil atelier78 et les identifiants de dépôts Docker correspondent au laboratoire. Adapter ces paramètres avant tout déploiement ailleurs.
-
-Le dépôt ne contient ni jetons, ni base de données, ni caches ou binaires de compilation. Les images publiées sont disponibles sur Docker Hub pour le [frontend](https://hub.docker.com/r/aziz36/gestionprojet-frontend) et le [backend](https://hub.docker.com/r/aziz36/gestionprojet-backend).
+Le [Jenkinsfile](config/ci/Jenkinsfile) est chargé depuis la branche main de ce dépôt à chaque lancement du job GestionDeProjet. Jenkins teste directement source/backend et source/frontend puis attend le contrôle qualité SonarQube. Les [instructions de livraison](config/README.md) permettent de vérifier les images localement avant publication. Les preuves historiques correspondent au build nº 2.

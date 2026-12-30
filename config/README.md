@@ -1,20 +1,15 @@
-# GestionDeProjet — 840c2ff
+# Pipeline GestionDeProjet
 
-Le rapport 01-Rapport-GestionDeProjet.pdf explique chaque étape. Les commandes partent du dossier contenant config et preuves.
+Le job Jenkins GestionDeProjet utilise Pipeline script from SCM, Git, https://github.com/AzizELFAFI/GestionDuProjet.git, branche */main et chemin config/ci/Jenkinsfile. À chaque lancement, Jenkins teste le commit récupéré et archive revision.txt, le JAR et le rapport JaCoCo. La clé SonarQube historique conserve les analyses précédentes.
 
-## Instance installée
+Prérequis sur l’agent Linux x64 : Git, Java 21, Maven, Python 3, curl et xz. Le script angular.sh télécharge Node 24 dans le cache utilisateur, contrôle son empreinte, lance Vitest puis compile Angular. Jenkins doit disposer des extensions Git, Pipeline, JUnit et de la connexion SonarQube nommée sonarqube.
 
-Dans Vagrant, ouvrir ~/GestionDeProjet. Charger la configuration par source config/k8s/env.sh, puis lancer kubectl get pods,svc,pvc -n gestion-projet. Pour rétablir le tunnel, voir acces-windows.ps1. Vérifier l’IP du profil atelier78 avant utilisation.
+## Commandes depuis la racine de la copie Vagrant
 
-## Réinstallation sur une VM équivalente
+- bash config/initialiser.sh vérifie les sources.
+- python3 config/ci/job.py create crée le job uniquement sur une instance neuve. Pour une migration, update sauvegarde l’ancien XML dans prive/ avant de reconfigurer ce job. Ces commandes déclenchent un build.
+- python3 config/ci/job.py run lance uniquement la CI. Le bouton Jenkins « Lancer un build » est équivalent.
+- source config/k8s/env.sh puis python3 config/ci/livrer.py N vérifie le build N, construit les images locales et valide les manifestes à blanc.
+- bash config/relancer.sh enchaîne CI et vérification locale. Ajouter --publish uniquement pour publier les nouvelles images Docker Hub et déployer dans gestion-projet. Les tags combinent le commit et le numéro de build.
 
-Préparer Docker, Maven, Git, Java 21, Python 3, OpenSSL, kubectl, Minikube et les services Jenkins et SonarQube. Le serveur Jenkins doit disposer de Pipeline, JUnit et de la connexion SonarQube nommée sonarqube. Préparer le profil atelier78 avec le pilote Docker et le runtime containerd. Les exemples supposent le chemin ~/k8s/atelier7/env.sh. Sur une VM neuve, installer la copie config/k8s/env.sh à ce chemin sans remplacer un fichier existant.
-
-1. bash config/initialiser.sh dans un dossier neuf. Utiliser un compte Docker Hub autorisé. Adapter le propriétaire des images pour une autre installation.
-2. bash config/ci/saisir jenkins écrit un jeton dans prive/ en mode restreint.
-3. python3 config/ci/job.py create crée le job et lance son premier build. La commande log affiche sa progression.
-4. python3 config/ci/livrer.py N récupère le JAR du build N uniquement après SUCCESS, construit les images, contrôle les tags, les publie puis déploie.
-5. bash config/monitoring/suivre.sh démarre la collecte. La commande bash config/relancer.sh pilote un nouveau cycle pour un job existant.
-6. python3 config/ci/preuves.py N extrait les étapes significatives du build.
-
-Le script de création du job insère les fichiers locaux dans le Jenkinsfile avant envoi à Jenkins. Un collage du modèle seul dans Jenkins ne suffit pas. Après un changement de révision, adapter les références Git et les versions dans les manifestes, puis mettre à jour uniquement le job du projet. Le script refuse une collision de tag.
+L’API locale utilise le fichier privé prive/jenkins (identifiant:jeton). Utiliser bash config/ci/saisir jenkins pour une saisie masquée. Ne pas versionner ce fichier. Les scripts de livraison nécessitent Docker, kubectl et le profil Minikube atelier78 du laboratoire. Les anciennes preuves concernent le build 2.
