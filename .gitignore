@@ -1,0 +1,16 @@
+prive/
+build-*/
+*.jar
+*.log
+*.zip
+*.pyc
+__pycache__/
+target/
+dist/
+node_modules/
+.angular/
+.env
+.env.*
+*.pem
+*.key
+kubeconfig

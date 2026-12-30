@@ -1,0 +1,5 @@
+SHA256 04f1bbf374e101bcfb54e6dc37d0c8e352edca01e7e7347d1aee0b2745f169d0
+The push refers to repository [docker.io/aziz36/gestionprojet-frontend]
+840c2ff: digest: sha256:3b0093468f317abc43aff8101194b7db5dce47032ec73bc358d9d106e239a591 size: 2405
+The push refers to repository [docker.io/aziz36/gestionprojet-backend]
+840c2ff: digest: sha256:9f2a11ce1ad6d243c248a1a4813908484935017d469db1e74990929292a7804d size: 1579

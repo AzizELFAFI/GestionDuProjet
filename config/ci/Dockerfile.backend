@@ -1,0 +1,5 @@
+FROM eclipse-temurin:21-jre-alpine
+COPY app.jar /app.jar
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["java","-Xmx120m","-Xss512k","-XX:+UseSerialGC","-XX:ActiveProcessorCount=1","-jar","/app.jar"]

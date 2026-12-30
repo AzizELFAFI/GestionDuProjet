@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: Gestion
+    type: file
+    options:
+      path: /etc/gestion

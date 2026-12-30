@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+umask 077
+cd ~/GestionDeProjet/prive
+case "$1" in
+jenkins) read -rp "Identifiant Jenkins (nom de connexion) : " u; prefix="$u:" ;;
+sonar) prefix="" ;;
+*) exit 1;;
+esac
+read -rsp "Colle le jeton puis appuie sur Entree : " t; echo
+[ "${#t}" -ge 12 ] || { echo "Jeton trop court, recommence."; exit 1; }
+printf %s "$prefix$t" > "$1"
+echo "Enregistre dans la VM."

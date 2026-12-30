@@ -1,0 +1,6 @@
+gestion_ok{service="angular"} 1
+gestion_duree_seconds{service="angular"} 0.0309
+gestion_ok{service="spring"} 1
+gestion_duree_seconds{service="spring"} 0.6570
+gestion_ok{service="proxy"} 1
+gestion_duree_seconds{service="proxy"} 0.5252

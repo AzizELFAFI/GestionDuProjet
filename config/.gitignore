@@ -1,0 +1,4 @@
+prive/
+build-*/
+*.log
+__pycache__/

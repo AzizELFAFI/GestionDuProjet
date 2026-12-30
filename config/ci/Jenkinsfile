@@ -1,0 +1,30 @@
+node {
+ timeout(time: 50, unit: 'MINUTES') {
+  stage('GitHub') {
+   sh '''set -eu
+   if [ ! -d .git ]; then git init .; fi
+   git fetch --depth 1 https://github.com/Alaa-Rami/DevOps-AppGestionDesProjets.git 840c2ff0f914d17c301efc63e7b8add9f65cc3c8
+   git checkout --detach FETCH_HEAD
+   git rev-parse HEAD'''
+  }
+  stage('Configuration') {
+   // FICHIERS_CI
+   sh 'python3 prepare.py && cp EntrepriseTest.java backend/src/test/java/tn/esprit/backend/ && cp app.spec.ts frontend/src/app/'
+  }
+  stage('Spring Boot et JaCoCo') {
+   sh 'MAVEN_OPTS="-Xmx256m -XX:ActiveProcessorCount=1" mvn -B -ntp -f backend/pom.xml verify'
+   junit 'backend/target/surefire-reports/*.xml'
+   archiveArtifacts artifacts: 'backend/target/*.jar,backend/target/site/jacoco/*xml', fingerprint: true
+  }
+  stage('SonarQube') {
+   withSonarQubeEnv('sonarqube') {
+    sh '''set +x
+    export SONAR_TOKEN="$SONAR_AUTH_TOKEN"
+    export MAVEN_OPTS="-Xmx256m -XX:ActiveProcessorCount=1"
+    export SONAR_SCANNER_JAVA_OPTS="-Xmx320m -XX:ActiveProcessorCount=1"
+    echo '<project><modelVersion>4.0.0</modelVersion><groupId>tn.esprit</groupId><artifactId>gestion-projet</artifactId><version>1.0.0</version><packaging>pom</packaging></project>' > sonar-pom.xml
+    mvn -B -ntp -f sonar-pom.xml org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=GestionDeProjet-840c2ff -Dsonar.projectName=GestionDeProjet -Dsonar.projectBaseDir="$PWD" -Dsonar.sources=backend/src/main/java,frontend/src -Dsonar.tests=backend/src/test/java -Dsonar.java.binaries=backend/target/classes -Dsonar.coverage.jacoco.xmlReportPaths=backend/target/site/jacoco/jacoco.xml -Dsonar.exclusions=**/*.spec.ts -Dsonar.nodejs.maxspace=384 -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=600'''
+   }
+  }
+ }
+}

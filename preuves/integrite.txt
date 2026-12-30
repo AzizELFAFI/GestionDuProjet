@@ -1,0 +1,7 @@
+../app-config.yaml: OK
+../mysql-deployment.yaml: OK
+../mysql-secret.yaml: OK
+../mysql-service.yaml: OK
+../spring-deployment.yaml: OK
+../spring-service.yaml: OK
+/home/vagrant/.kube/config: OK

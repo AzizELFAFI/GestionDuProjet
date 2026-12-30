@@ -1,0 +1,17 @@
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/frontend-85884774db-qrplc   1/1     Running   0          37s
+pod/mysql-7559c47577-p78xx      1/1     Running   0          4m54s
+pod/spring-88bdc9cc6-fx572      1/1     Running   0          2m13s
+
+NAME                       TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/frontend-service   NodePort    10.97.216.106    <none>        80:31080/TCP     37s
+service/mysql-service      ClusterIP   10.104.1.51      <none>        3306/TCP         4m55s
+service/spring-service     NodePort    10.106.114.129   <none>        8080:31081/TCP   2m13s
+
+NAME                                  STATUS   VOLUME         CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/gdp-mysql-pvc   Bound    gdp-mysql-pv   1Gi        RWO            manual         <unset>                 4m55s
+2026-12-30T21:41:26.874Z  INFO 1 --- [backend] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-30T21:41:27.220Z  INFO 1 --- [backend] [           main] tn.esprit.backend.BackendApplication     : Started BackendApplication in 75.393 seconds (process running for 84.654)
+Angular HTTP 200
+HTTP OK • liste JSON valide
+HTTP OK • liste JSON valide
